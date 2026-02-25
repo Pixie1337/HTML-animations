@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixie</title>
+<style>
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;background:#0b0b0e;overflow:hidden;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace}
+.panel{
+  width:min(760px,92vw); height:min(220px,34vh);
+  background:#fff; border-radius:18px; box-shadow:0 30px 120px rgba(0,0,0,.55);
+  opacity:0; transform: translateY(16px) scale(.98);
+  transition: opacity 360ms ease, transform 520ms cubic-bezier(.2,.9,.2,1);
+  display:grid; place-items:center;
+}
+.in{opacity:1; transform: translateY(0) scale(1)}
+.word{
+  font-weight:900; font-size:clamp(34px,6vw,78px); letter-spacing:.6px;
+  color:#111; white-space:nowrap; padding:0 18px; text-align:center;
+}
+.crowned{position:relative;display:inline-block}
+.crowned::before{content:"♛";position:absolute;left:50%;top:-0.82em;transform:translateX(-50%);font-size:.55em;line-height:1}
+.sub{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;opacity:.75;color:#f2f2f6}
+</style>
+</head>
+<body>
+<div class="panel" id="p" aria-live="polite" aria-busy="true">
+  <div class="word" id="w"></div>
+</div>
+<div class="sub" id="s">loading…</div>
+<script>
+const p=document.getElementById("p");
+const w=document.getElementById("w");
+const s=document.getElementById("s");
+const target="Pixie is king";
+const crownHTML='P<span class="crowned">i</span>xie is king';
+const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+const start=performance.now();
+const dur=1200;
+
+function frame(){
+  const t=performance.now()-start;
+  const prog=Math.min(1,t/dur);
+  const reveal=Math.floor(prog*target.length);
+  let out="";
+  for(let i=0;i<target.length;i++){
+    if(i<reveal) out+=target[i];
+    else out+=chars[(Math.random()*chars.length)|0];
+  }
+  w.textContent=out;
+  if(prog<1) requestAnimationFrame(frame);
+  else{
+    w.innerHTML=crownHTML;
+    s.textContent="complete";
+    p.setAttribute("aria-busy","false");
+    setTimeout(()=>{window.location.href="file:///C:/Users/IMade/Desktop/New%20folder/animations/New%20folder/bio.html";},900);
+  }
+}
+requestAnimationFrame(()=>p.classList.add("in"));
+setTimeout(()=>requestAnimationFrame(frame),220);
+</script>
+</body>
+</html>

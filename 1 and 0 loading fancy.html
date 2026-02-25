@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Loading</title>
+<style>
+:root{
+--text:#f2f2f6;
+--muted:rgba(242,242,246,.72);
+--glow: rgba(143,136,255,.9);
+--cyan: rgba(0,200,255,.85);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0;
+display:grid;
+place-items:center;
+overflow:hidden;
+color:var(--text);
+font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+background:
+radial-gradient(1000px 600px at 50% 12%, rgba(255,255,255,.08), transparent 60%),
+radial-gradient(900px 600px at 18% 30%, rgba(143,136,255,.12), transparent 62%),
+radial-gradient(900px 600px at 82% 30%, rgba(0,200,255,.08), transparent 62%),
+linear-gradient(135deg, #18181b, #0b0b0e);
+}
+.wrap{width:min(720px,92vw);padding:24px 18px;text-align:center;}
+.headline{
+font-weight:900;
+font-size:clamp(34px,6vw,74px);
+letter-spacing:.6px;
+line-height:1.05;
+text-shadow:0 18px 70px rgba(0,0,0,.55);
+}
+.meta{
+margin-top:12px;
+font-size:12px;
+letter-spacing:1.6px;
+text-transform:uppercase;
+color:var(--muted);
+display:flex;
+gap:10px;
+justify-content:center;
+flex-wrap:wrap;
+}
+.chip{
+padding:6px 10px;
+border-radius:999px;
+background:rgba(242,242,246,.06);
+border:1px solid rgba(242,242,246,.10);
+}
+.bar{
+margin:18px auto 0;
+width:min(520px,86vw);
+height:10px;
+border-radius:999px;
+overflow:hidden;
+background:rgba(242,242,246,.10);
+box-shadow:0 16px 60px rgba(0,0,0,.55);
+}
+.fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,rgba(143,136,255,.25),var(--glow),var(--cyan));
+transition:width 90ms linear;
+}
+.noise{
+margin-top:14px;
+font-size:12px;
+color:rgba(242,242,246,.55);
+letter-spacing:1.2px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="title" class="headline">0000000000</div>
+
+<div class="meta">
+<span class="chip" id="status">Loading</span>
+<span class="chip" id="rate">rate: 0kb/s</span>
+<span class="chip" id="eta">eta: 3.0s</span>
+</div>
+
+<div class="bar">
+<div id="fill" class="fill"></div>
+</div>
+
+<div id="noise" class="noise">00010110 10100101 01101001</div>
+</div>
+
+<script>
+const target="Pixie is king";
+const titleEl=document.getElementById("title");
+const fillEl=document.getElementById("fill");
+const statusEl=document.getElementById("status");
+const rateEl=document.getElementById("rate");
+const etaEl=document.getElementById("eta");
+const noiseEl=document.getElementById("noise");
+
+const DURATION_MS=3000;
+const TICK_MS=45;
+
+const chars=["0","1"];
+const extra="!@#$%^&*~+=-_".split("");
+const now=()=>performance.now();
+
+function randFrom(arr){return arr[(Math.random()*arr.length)|0];}
+
+function makeNoise(bits=24){
+let out="";
+for(let i=0;i<bits;i++){
+out+=(Math.random()<0.5?"0":"1");
+if((i+1)%8===0&&i<bits-1)out+=" ";
+}
+return out;
+}
+
+const start=now();
+
+function tick(){
+const t=now()-start;
+const p=Math.min(1,t/DURATION_MS);
+
+fillEl.style.width=Math.round(p*100)+"%";
+
+const kb=Math.floor(20+p*980+Math.random()*60);
+rateEl.textContent=`rate: ${kb}kb/s`;
+etaEl.textContent=`eta: ${(Math.max(0,(DURATION_MS-t)/1000)).toFixed(1)}s`;
+
+const eased=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const revealCount=Math.floor(eased*target.length);
+
+let out="";
+for(let i=0;i<target.length;i++){
+if(i<revealCount){
+out+=target[i];
+}else{
+const glitchChance=(p>0.72)?0.22:0.06;
+out+=(Math.random()<glitchChance)?randFrom(extra):randFrom(chars);
+}
+}
+
+titleEl.textContent=out;
+
+if((t%120)<TICK_MS)noiseEl.textContent=makeNoise(24);
+
+if(p<1){
+setTimeout(tick,TICK_MS);
+}else{
+titleEl.textContent=target;
+statusEl.textContent="complete";
+etaEl.textContent="eta: 0.0s";
+fillEl.style.width="100%";
+noiseEl.textContent="01010000 01001001 01011000 01001001 01000101";
+
+setTimeout(()=>{
+window.location.href="file:///C:/Users/IMade/Desktop/New%20folder/animations/New%20folder/bio.html";
+},200);
+}
+}
+
+tick();
+</script>
+</body>
+</html>

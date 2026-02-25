@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading</title>
+<style>
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;background:linear-gradient(135deg,#141418,#06060a);color:#f2f2f6;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace}
+.wrap{width:min(560px,88vw);text-align:center}
+.big{font-weight:900;font-size:44px;letter-spacing:.6px;margin-bottom:10px}
+.bar{height:10px;border-radius:999px;overflow:hidden;background:rgba(242,242,246,.10);box-shadow:0 16px 70px rgba(0,0,0,.55)}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,rgba(143,136,255,.25),rgba(143,136,255,.95),rgba(0,200,255,.85))}
+.small{margin-top:12px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.7}
+</style>
+</head>
+<body>
+  <div class="wrap" aria-live="polite" aria-busy="true">
+    <div class="big"><span id="p">0</span>%</div>
+    <div class="bar"><div id="f" class="fill"></div></div>
+    <div class="small" id="s">staging…</div>
+  </div>
+<script>
+const p=document.getElementById("p");
+const f=document.getElementById("f");
+const s=document.getElementById("s");
+const start=performance.now(), dur=3000;
+function r(){
+  const t=performance.now()-start;
+  const prog=Math.min(1,t/dur);
+  const pct=Math.floor(prog*100);
+  p.textContent=pct;
+  f.style.width=pct+"%";
+  if(pct>25) s.textContent="decrypting…";
+  if(pct>60) s.textContent="loading…";
+  if(pct>90) s.textContent="finalizing…";
+  if(prog<1) requestAnimationFrame(r);
+  else window.location.href="file:///C:/Users/IMade/Desktop/New%20folder/animations/New%20folder/bio.html";
+}
+r();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading</title>
+<style>
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;background:linear-gradient(135deg,#0b0b0e,#050507);color:#f2f2f6;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;overflow:hidden}
+canvas{width:min(720px,92vw);height:260px;border-radius:18px;border:1px solid rgba(242,242,246,.12);background:rgba(0,0,0,.28);box-shadow:0 22px 90px rgba(0,0,0,.6)}
+.label{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" width="900" height="320" aria-label="loading"></canvas>
+<div class="label">loading…</div>
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+const cols=90;
+const drops=new Array(cols).fill(0).map(()=>Math.random()*canvas.height);
+const start=performance.now(), dur=2000;
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.14)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.font="16px ui-monospace";
+  for(let i=0;i<cols;i++){
+    const x=i*(canvas.width/cols);
+    const y=drops[i];
+    const ch=Math.random()<0.5?"0":"1";
+    ctx.fillStyle="rgba(242,242,246,0.75)";
+    ctx.fillText(ch,x,y);
+    drops[i]=y+18+(Math.random()*10);
+    if(drops[i]>canvas.height && Math.random()>.97) drops[i]=0;
+  }
+
+  if(performance.now()-start<dur) requestAnimationFrame(draw);
+  else window.location.href="file:///C:/Users/IMade/Desktop/New%20folder/animations/New%20folder/bio.html";
+}
+draw();
+</script>
+</body>
+</html>

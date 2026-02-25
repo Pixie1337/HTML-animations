@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixie is king</title>
+  <style>
+    html,body{height:100%}
+    body{
+      margin:0;
+      display:grid;
+      place-items:center;
+      background:#0b0b0e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      overflow:hidden;
+    }
+
+    .panel{
+      position:fixed;
+      width:min(760px, 92vw);
+      height:min(220px, 34vh);
+      background:#fff;
+      color:#111;
+      border-radius:18px;
+      box-shadow: 0 30px 120px rgba(0,0,0,.55);
+      display:grid;
+      place-items:center;
+      opacity:0;
+      transform: translate3d(0,0,0);
+      will-change: transform, opacity;
+    }
+
+    .text{
+      font-weight:900;
+      font-size: clamp(34px, 6vw, 78px);
+      letter-spacing:.6px;
+      line-height:1;
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity 420ms ease, transform 520ms cubic-bezier(.2,.9,.2,1);
+      user-select:none;
+      padding: 0 18px;
+      text-align:center;
+      white-space:nowrap;
+    }
+
+    .show-text .text{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    .crowned{
+      position:relative;
+      display:inline-block;
+    }
+    .crowned::before{
+      content:"♛";
+      position:absolute;
+      left:50%;
+      top:-0.82em;
+      transform: translateX(-50%);
+      font-size: .55em;
+      line-height:1;
+    }
+
+    @keyframes in-left {
+      0%{ opacity:1; transform: translateX(-120vw); }
+      100%{ opacity:1; transform: translateX(0); }
+    }
+    @keyframes in-right {
+      0%{ opacity:1; transform: translateX(120vw); }
+      100%{ opacity:1; transform: translateX(0); }
+    }
+    @keyframes in-top {
+      0%{ opacity:1; transform: translateY(-120vh); }
+      100%{ opacity:1; transform: translateY(0); }
+    }
+    @keyframes in-bottom {
+      0%{ opacity:1; transform: translateY(120vh); }
+      100%{ opacity:1; transform: translateY(0); }
+    }
+    @keyframes in-fade {
+      0%{ opacity:0; transform: scale(.96); }
+      100%{ opacity:1; transform: scale(1); }
+    }
+
+    .anim-left{ opacity:1; animation: in-left 720ms cubic-bezier(.1,.95,.15,1) forwards; }
+    .anim-right{ opacity:1; animation: in-right 720ms cubic-bezier(.1,.95,.15,1) forwards; }
+    .anim-top{ opacity:1; animation: in-top 720ms cubic-bezier(.1,.95,.15,1) forwards; }
+    .anim-bottom{ opacity:1; animation: in-bottom 720ms cubic-bezier(.1,.95,.15,1) forwards; }
+    .anim-fade{ opacity:1; animation: in-fade 720ms cubic-bezier(.2,.9,.2,1) forwards; }
+  </style>
+</head>
+<body>
+
+  <div id="panel" class="panel" aria-live="polite" aria-busy="true">
+    <div class="text" id="text">
+      P<span class="crowned">i</span>xie is king
+    </div>
+  </div>
+
+  <script>
+    const panel = document.getElementById("panel");
+
+    const modes = ["left","right","top","bottom","fade"];
+    const mode = modes[(Math.random() * modes.length) | 0];
+    panel.classList.add("anim-" + mode);
+
+    setTimeout(() => {
+      panel.classList.add("show-text");
+      panel.setAttribute("aria-busy", "false");
+    }, 520);
+
+    setTimeout(() => {
+      window.location.href = "file:///C:/Users/IMade/Desktop/New%20folder/animations/New%20folder/bio.html";
+    }, 2200);
+  </script>
+
+</body>
+</html>

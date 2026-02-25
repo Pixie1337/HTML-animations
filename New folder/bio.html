@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixie.top • Bio</title>
+  <style>
+    :root{
+      --bg0:#07070a;
+      --bg1:#0b0b10;
+      --text:#f2f2f6;
+      --muted:rgba(242,242,246,.72);
+      --stroke:rgba(255,255,255,.14);
+      --stroke2:rgba(255,255,255,.20);
+      --card: rgba(0,0,0,.18);
+      --shadow: 0 26px 70px rgba(0,0,0,.60);
+      --accent: #8f88ff;
+      --accent2:#6f4cff;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      background:
+        radial-gradient(1000px 600px at 50% 10%, rgba(255,255,255,.07), transparent 60%),
+        radial-gradient(900px 600px at 18% 30%, rgba(143,136,255,.12), transparent 62%),
+        radial-gradient(900px 600px at 82% 30%, rgba(0,200,255,.06), transparent 62%),
+        linear-gradient(135deg, #18181b, #171816);
+      display:grid;
+      place-items:center;
+      padding:24px;
+      overflow-x:hidden;
+      opacity:0;
+      animation: pageIn 420ms ease forwards;
+    }
+    @keyframes pageIn{ to{opacity:1} }
+
+    .scan::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.035),
+        rgba(255,255,255,.035) 1px,
+        rgba(0,0,0,0) 3px,
+        rgba(0,0,0,0) 6px
+      );
+      opacity:.16;
+      mix-blend-mode: overlay;
+      z-index:0;
+    }
+
+    .card{
+      position:relative;
+      z-index:1;
+      width:min(560px, calc(100% - 22px));
+      border-radius: var(--radius);
+      border:1px solid var(--stroke);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 22px 20px 18px;
+      text-align:center;
+    }
+
+    .avatar{
+      width:92px;
+      height:92px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 18px 45px rgba(0,0,0,.45);
+      margin: 2px auto 14px;
+      overflow:hidden;
+      background: rgba(255,255,255,.05);
+    }
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .name{
+      font-weight:900;
+      font-size:28px;
+      letter-spacing:.2px;
+      margin: 6px 0 6px;
+    }
+    .tag{
+      color: var(--muted);
+      font-weight:800;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .bio{
+      color: rgba(242,242,246,.78);
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0 auto 18px;
+      max-width: 60ch;
+    }
+
+    .links{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .btn{
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.14);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 13px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width: 150px;
+      justify-content:center;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      border-color: var(--stroke2);
+      box-shadow: 0 26px 60px rgba(0,0,0,.50);
+    }
+    .btn:active{ transform: translateY(0); opacity:.92; }
+
+    .btn.primary{
+      background: rgba(143,136,255,.22);
+      border-color: rgba(143,136,255,.38);
+      color: #0b0b10;
+    }
+
+    .foot{
+      margin-top: 16px;
+      color: rgba(255,255,255,.32);
+      font-weight:900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-size: 11px;
+      user-select:none;
+    }
+  
+    .status-row{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin: 6px 0 14px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.14);
+      box-shadow: 0 14px 35px rgba(0,0,0,.30);
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:.2px;
+      color: rgba(242,242,246,.85);
+      user-select:none;
+    }
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:999px;
+      background: rgba(255,255,255,.35);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.08);
+    }
+    .pill.online .dot{ background: #3ba55c; box-shadow: 0 0 0 3px rgba(59,165,92,.18); }
+    .pill.idle .dot{ background: #faa61a; box-shadow: 0 0 0 3px rgba(250,166,26,.18); }
+    .pill.dnd .dot{ background: #ed4245; box-shadow: 0 0 0 3px rgba(237,66,69,.18); }
+    .pill.offline .dot{ background: #747f8d; box-shadow: 0 0 0 3px rgba(116,127,141,.18); }
+    .pill.loading{ opacity:.75; }
+    .pill small{
+      color: rgba(242,242,246,.55);
+      font-weight:900;
+      letter-spacing:1px;
+      text-transform: uppercase;
+      font-size:10px;
+      margin-left:6px;
+    }
+
+</style>
+</head>
+<body class="scan">
+  <main class="card">
+    <div class="avatar">
+      <img src="https://cdn.discordapp.com/avatars/1399328613832069140/778629315280e25ac64163ce1a4934af.webp?size=80" alt="Profile picture" />
+    </div>
+
+    <div class="name">Pixie</div>
+    <div class="tag">He / Him</div>
+
+    
+
+    <div class="status-row" aria-label="Discord status">
+      <div id="discordStatus" class="pill loading offline">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statusText">Checking status…</span>
+        <small id="statusSmall">discord</small>
+      </div>
+    </div>
+<p class="bio">
+      16 Year old male hoping to join the airforce when i turn 18, Front end developement warrior    </p>
+
+    <div class="links">
+      <button class="btn primary" id="copyDiscord" type="button">Discord: r05718</button>
+      <a class="btn" href="https://github.com/Pixie1337" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://open.spotify.com/user/31c5b7wkc2fsni2edn46ropsbaba" target="_blank" rel="noopener">Spotify</a>
+    </div>
+
+    <div class="foot">© Andrew J. Jackson</div>
+  </main>
+
+<script>
+  (function(){
+    const btn = document.getElementById('copyDiscord');
+    if(!btn) return;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('r05718');
+        const old = btn.textContent;
+        btn.textContent = 'Copied: r05718';
+        setTimeout(() => btn.textContent = old, 900);
+      } catch(e) {
+        // fallback
+        const old = btn.textContent;
+        btn.textContent = 'r05718';
+        setTimeout(() => btn.textContent = old, 900);
+      }
+    });
+  })();
+</script>
+
+
+<script>
+  (function(){
+    const ID = "1399328613832069140";
+    const pill = document.getElementById("discordStatus");
+    const text = document.getElementById("statusText");
+    if(!pill || !text) return;
+
+    function set(state, label){
+      pill.classList.remove("online","idle","dnd","offline","loading");
+      pill.classList.add(state);
+      text.textContent = label;
+    }
+
+    function mapStatus(s){
+      if(s === "online") return ["online","Online"];
+      if(s === "idle") return ["idle","Idle"];
+      if(s === "dnd") return ["dnd","Do Not Disturb"];
+      return ["offline","Offline"];
+    }
+
+    async function refresh(){
+      try{
+        const res = await fetch("https://api.lanyard.rest/v1/users/" + ID, { cache: "no-store" });
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        const j = await res.json();
+        const status = j && j.data ? j.data.discord_status : null;
+        const [cls, label] = mapStatus(status);
+        set(cls, label);
+      } catch(e){
+        set("offline", "Offline");
+      }
+    }
+
+    // first run + poll
+    refresh();
+    setInterval(refresh, 15000);
+  })();
+</script>
+
+</body>
+</html>
